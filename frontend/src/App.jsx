@@ -8,6 +8,7 @@ import ErrorMessage from './components/ErrorMessage';
 import Composer from './components/Composer';
 import Sidebar from './components/Sidebar';
 import SupportModal from './components/SupportModal';
+import { playSupportSound } from './supportSound';
 import ConfirmDialog from './components/ConfirmDialog';
 import { useTheme } from './hooks/useTheme';
 import { useConversations } from './hooks/useConversations';
@@ -245,7 +246,10 @@ function App() {
           onNew={handleNewChat}
           onDelete={handleDeleteChat}
           onClear={() => setClearConfirmOpen(true)}
-          onOpenSupport={() => setSupportOpen(true)}
+          onOpenSupport={() => {
+            playSupportSound();
+            setSupportOpen(true);
+          }}
         />
 
         <main className="chat-area">

@@ -11,6 +11,22 @@ jest.mock('react-markdown', () => {
 
 const DEFAULT_REPLY = 'Mocked AI reply';
 
+// Default no-op Audio mock: jsdom ships a media stub that would otherwise log
+// "Not implemented: HTMLMediaElement.prototype.play" and never actually play.
+class DefaultMockAudio {
+  constructor(src) {
+    this.src = src;
+    this.currentTime = 0;
+    this.preload = '';
+    this.loop = false;
+  }
+  play() {
+    return { catch: () => {} };
+  }
+  pause() {}
+}
+window.Audio = DefaultMockAudio;
+
 function defaultFetchMock() {
   return jest.fn(() =>
     Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: DEFAULT_REPLY }) })
@@ -354,6 +370,107 @@ describe('support modal', () => {
     userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
 
     const dialog = await screen.findByRole('dialog', { name: /support the developer/i });
+    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+
+    userEvent.click(within(dialog).getByRole('button', { name: /close support dialog/i }));
+    expect(
+      screen.queryByRole('dialog', { name: /support the developer/i })
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe('support modal sound', () => {
+  function installCountingAudioMock() {
+    const plays = [];
+    const pauses = [];
+    const currentTimeSets = [];
+    let instances = 0;
+    class CountingAudio {
+      constructor(src) {
+        instances += 1;
+        this.src = src;
+        this.preload = '';
+        this.loop = false;
+        this._currentTime = 0;
+      }
+      get currentTime() {
+        return this._currentTime;
+      }
+      set currentTime(v) {
+        this._currentTime = v;
+        currentTimeSets.push(v);
+      }
+      play() {
+        plays.push({ src: this.src, currentTime: this.currentTime });
+        return { catch: () => {} };
+      }
+      pause() {
+        pauses.push(this.currentTime);
+      }
+    }
+    window.Audio = CountingAudio;
+    return {
+      plays,
+      pauses,
+      currentTimeSets,
+      instanceCount: () => instances,
+    };
+  }
+
+  async function openSupportDialog() {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
+    const sidebar = await screen.findByRole('dialog', { name: /conversation history/i });
+    userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
+    return screen.findByRole('dialog', { name: /support the developer/i });
+  }
+
+  test('plays only while open, replays from the start, and never duplicates the Audio instance', async () => {
+    const { plays, pauses, currentTimeSets, instanceCount } = installCountingAudioMock();
+
+    const dialog = await openSupportDialog();
+    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+    expect(plays).toHaveLength(1);
+    expect(plays[0].src).toMatch(/sound%20to%20use\.mp3$/);
+    // Starts from the beginning on open
+    expect(plays[0].currentTime).toBe(0);
+    expect(instanceCount()).toBe(1);
+
+    // Closing pauses immediately and resets currentTime so a reopen starts fresh
+    userEvent.click(
+      within(dialog).getByRole('button', { name: /close support dialog/i })
+    );
+    expect(
+      screen.queryByRole('dialog', { name: /support the developer/i })
+    ).not.toBeInTheDocument();
+    expect(pauses).toHaveLength(1);
+    expect(pauses[0]).toBe(0);
+    expect(currentTimeSets.includes(0)).toBe(true);
+    // Closing does not trigger another play
+    expect(plays).toHaveLength(1);
+
+    // Reopening replays from the beginning on the SAME single instance
+    const sidebar = await screen.findByRole('dialog', { name: /conversation history/i });
+    userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
+    await screen.findByRole('dialog', { name: /support the developer/i });
+    expect(plays).toHaveLength(2);
+    expect(plays[1].src).toMatch(/sound%20to%20use\.mp3$/);
+    expect(plays[1].currentTime).toBe(0);
+    expect(instanceCount()).toBe(1);
+    expect(pauses).toHaveLength(1);
+
+    // A natural end must not auto-restart while the modal stays open
+    expect(
+      screen.queryByRole('button', { name: /close support dialog/i })
+    ).toBeInTheDocument();
+    expect(plays).toHaveLength(2);
+  });
+
+  test('modal still works when audio playback is unavailable', async () => {
+    window.Audio = undefined;
+
+    const dialog = await openSupportDialog();
     expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
 
     userEvent.click(within(dialog).getByRole('button', { name: /close support dialog/i }));

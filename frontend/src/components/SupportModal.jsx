@@ -1,9 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { Coffee, X } from 'lucide-react';
+import { stopSupportSound } from '../supportSound';
 
 export default function SupportModal({ open, onClose }) {
   const modalRef = useRef(null);
   const priorFocus = useRef(null);
+
+  useEffect(() => {
+    if (open) return undefined;
+    stopSupportSound();
+  }, [open]);
+
+  useEffect(() => stopSupportSound, []);
 
   useEffect(() => {
     if (!open) return;
@@ -73,7 +81,7 @@ export default function SupportModal({ open, onClose }) {
         </h2>
         <p className="modal-text">
           Enjoying Yogsnga AI? If you&apos;d like to support its continued
-          development, a small treat is always appreciated. Thank you!
+          development, a small treat is always appreciated. Thank you and Merry Christmas!
         </p>
 
         <div className="qr-area">
