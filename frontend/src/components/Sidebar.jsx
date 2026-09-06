@@ -80,6 +80,7 @@ export default function Sidebar({
               Clear all conversations
             </button>
           )}
+          <div className="sidebar-footer-sep" aria-hidden="true" />
           <button type="button" className="sidebar-support" onClick={onOpenSupport}>
             <Coffee size={16} aria-hidden="true" />
             Support the developer

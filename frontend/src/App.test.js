@@ -268,6 +268,80 @@ describe('conversation history', () => {
   });
 });
 
+describe('clear all conversations', () => {
+  async function openClearConfirmation() {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Keep me');
+    userEvent.keyboard('{Enter}');
+    await screen.findByText(DEFAULT_REPLY);
+
+    userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
+    const drawer = await screen.findByRole('dialog', { name: /conversation history/i });
+    userEvent.click(
+      within(drawer).getByRole('button', { name: /clear all conversations/i })
+    );
+
+    const confirm = await screen.findByRole('dialog', { name: /clear all conversations/i });
+    return confirm;
+  }
+
+  test('clicking Clear all opens a confirmation without deleting anything', async () => {
+    const confirm = await openClearConfirmation();
+
+    expect(
+      within(confirm).getByText(/permanently remove all saved conversations/i)
+    ).toBeInTheDocument();
+    // Focus is on the safe Cancel action by default
+    expect(within(confirm).getByRole('button', { name: 'Cancel' })).toHaveFocus();
+
+    const history = JSON.parse(localStorage.getItem('yogsnga-history:v1'));
+    expect(history).toHaveLength(1);
+  });
+
+  test('Cancel keeps all conversations untouched', async () => {
+    const confirm = await openClearConfirmation();
+
+    userEvent.click(within(confirm).getByRole('button', { name: 'Cancel' }));
+
+    expect(
+      screen.queryByRole('dialog', { name: /clear all conversations/i })
+    ).not.toBeInTheDocument();
+
+    const history = JSON.parse(localStorage.getItem('yogsnga-history:v1'));
+    expect(history).toHaveLength(1);
+  });
+
+  test('Confirm actually clears all conversations', async () => {
+    const confirm = await openClearConfirmation();
+
+    userEvent.click(within(confirm).getByRole('button', { name: 'Clear conversations' }));
+
+    expect(
+      screen.queryByRole('dialog', { name: /clear all conversations/i })
+    ).not.toBeInTheDocument();
+
+    const raw = localStorage.getItem('yogsnga-history:v1');
+    const history = raw ? JSON.parse(raw) : [];
+    expect(history).toHaveLength(0);
+  });
+
+  test('Escape closes the confirmation without deleting', async () => {
+    await openClearConfirmation();
+
+    userEvent.keyboard('{Escape}');
+
+    expect(
+      screen.queryByRole('dialog', { name: /clear all conversations/i })
+    ).not.toBeInTheDocument();
+
+    const history = JSON.parse(localStorage.getItem('yogsnga-history:v1'));
+    expect(history).toHaveLength(1);
+  });
+});
+
 describe('support modal', () => {
   test('opens with accessible dialog semantics and closes', async () => {
     render(<App />);

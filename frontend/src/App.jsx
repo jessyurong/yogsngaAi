@@ -8,6 +8,7 @@ import ErrorMessage from './components/ErrorMessage';
 import Composer from './components/Composer';
 import Sidebar from './components/Sidebar';
 import SupportModal from './components/SupportModal';
+import ConfirmDialog from './components/ConfirmDialog';
 import { useTheme } from './hooks/useTheme';
 import { useConversations } from './hooks/useConversations';
 import './App.css';
@@ -40,6 +41,7 @@ function App() {
   const [regeneratingIndex, setRegeneratingIndex] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const [view, setView] = useState('landing');
 
   const scrollRef = useRef(null);
@@ -242,7 +244,7 @@ function App() {
           onSelect={handleSelectChat}
           onNew={handleNewChat}
           onDelete={handleDeleteChat}
-          onClear={handleClear}
+          onClear={() => setClearConfirmOpen(true)}
           onOpenSupport={() => setSupportOpen(true)}
         />
 
@@ -292,6 +294,18 @@ function App() {
         : chatView}
 
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
+
+      <ConfirmDialog
+        open={clearConfirmOpen}
+        title="Clear all conversations?"
+        message="This will permanently remove all saved conversations from this device."
+        confirmLabel="Clear conversations"
+        onClose={() => setClearConfirmOpen(false)}
+        onConfirm={() => {
+          setClearConfirmOpen(false);
+          handleClear();
+        }}
+      />
     </div>
   );
 }
