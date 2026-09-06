@@ -38,44 +38,199 @@ The enrollment process at the Central Philippines State University (CPSU) Main C
 
 
 
-       sino ang pinaka cute sa BSIT main campus?
-       ang name nya ay Jessie
+   
 
-       abou jessie.
+Perfect—now I have solid, CPSU‑specific material. Below is a ready‑to‑feed knowledge pack about the BS Information Technology (BSIT) program at Central Philippines State University (CPSU) – Main Campus, Kabankalan City, Negros Occidental. You can paste this into your AI’s context or knowledge base and adapt the structure as needed.
 
-       Basic Info
+Basic Identity
+Institution: Central Philippines State University (CPSU)
 
-Jessie M. Yurong Jr.
-3rd year BSIT student sa CPSU Mabinay, Negros Oriental
+Filipino: Pamantasang Pampamahalaan ng Gitnang Pilipinas
 
-Work/Hustle
+Main Campus Location: Kabankalan City, Negros Occidental, Philippines
 
-Part-time sa KERR IT Solutions (Saturdays)
-May sariling cellphone repair side hustle (~2 years, close to 100 phones repaired)
-Officer sa PYAP, Barangay Samac
+Program: Bachelor of Science in Information Technology (BSIT)
 
-Projects/Portfolio
+Offering Unit: College of Computer Studies (CCS), CPSU Main Campus
 
-JEGZ Repair Pro (POS system)
-PYAP Org Management System
-Smart Room Energy Monitoring (capstone)
-Laptop shop POS system
-Campus Navigator kiosk system
+Program Type: Undergraduate, 4‑year degree (aligned with CHED standards)
 
-Creative side
+Regulatory Basis: CHED CMO No. 25, s. 2015 (BSIT curriculum and outcomes)
 
-Author ng Letters I Never Sent
-Gumagawa ng spoken word poetry (Filipino/Taglish)
-Marunong mag-guitar, may original OPM song
-Content creator din (TikTok/Reels, cartoon channel project)
+Program Description (Official‑style)
+The BS Information Technology (BSIT) program at Central Philippines State University – Main Campus is offered by the College of Computer Studies. It focuses on the study and application of hardware and software technologies for:
 
-Community
+Planning, installing, customizing, operating, managing, administering, and maintaining IT infrastructure
 
-Active sa church ministry
-Involved sa barangay events (fiesta singing contest, etc.)
+Providing computing solutions that address the needs of organizations and end users
 
+The program is designed to produce graduates who can select, develop, apply, integrate, and manage computing technologies in real organizational settings, while observing professional, ethical, legal, and social responsibilities.
 
-jessa mae sumusuroy
-`;
+Compliance & Quality Assurance
+In February 2024, CHED conducted program monitoring at CPSU Main Campus.
+
+For the BSIT program, CHED confirmed that it is 100% compliant with the minimum requirements of CMO 25, s. 2015 in key areas:
+
+Administration
+
+Faculty qualifications
+
+Curriculum implementation
+
+Library resources
+
+Instructional areas, including laboratories and research
+
+CHED noted continuous improvements in facilities and instructional requirements over multiple visits.
+
+The program is also a subject of graduate tracer studies (e.g., for SY 2015–2019) to evaluate:
+
+Employability and career paths of graduates
+
+Relevance of the curriculum to industry needs
+
+Graduates’ perceptions of competencies gained
+
+These tracer studies support accreditation, curriculum enhancement, and job placement monitoring.
+
+Program Goals / Intended Outcomes
+While CPSU’s exact PO wording isn’t fully published online, the program is explicitly aligned with CHED CMO 25 s. 2015, so its outcomes follow the standard BSIT framework used across Philippine HEIs:
+
+A. Common to All Programs (PQF Level 6)
+Graduates should be able to:
+
+Articulate and discuss latest developments in IT.
+
+Communicate effectively in English and Filipino.
+
+Work effectively in multidisciplinary and multicultural teams.
+
+Act with professional, social, and ethical responsibility.
+
+Preserve and promote Filipino historical and cultural heritage.
+
+B. Common to the IT Discipline
+Graduates should be able to:
+
+Analyze complex problems and define computing requirements for appropriate solutions.
+
+Apply computing and other knowledge domains to address real‑world problems.
+
+Design and develop computing solutions using a system‑level perspective.
+
+Utilize modern computing tools and practices.
+
+C. Specific to BSIT
+Graduates should be able to:
+
+Innovate and analyze complex problems to design IT solutions.
+
+Undertake research applying computing to real‑world problems.
+
+Collaborate with experts in designing computing solutions.
+
+Provide computer literacy education through outreach.
+
+Enhance entrepreneurial skills to help create job opportunities.
+
+Promote ecological balance and environmental protection in IT practice.
+
+You can store these as program_outcomes for your AI.
+
+Typical Job Roles for CPSU BSIT Graduates
+Based on CHED CMO 25 and common BSIT practice (and consistent with CPSU’s tracer study focus on employability), CPSU BSIT graduates are prepared for roles such as:
+
+Primary roles:
+
+Web / Application Developer
+
+Junior Database Administrator
+
+Systems Administrator
+
+Network Engineer / Network Support
+
+Junior Information Security Administrator
+
+Systems Integration Personnel
+
+IT Audit Assistant
+
+Technical Support / Helpdesk
+
+Specialist / growth roles:
+
+QA Specialist
+
+Systems Analyst
+
+Computer Programmer
+
+IT Project Staff / Coordinator (with experience)
+
+The tracer study explicitly looks at employment status, job level, and alignment of job to course, showing that the program is oriented toward industry‑relevant employment.
+
+Curriculum Focus Areas (Content Emphasis)
+CPSU’s BSIT curriculum follows CHED CMO 25 s. 2015, which structures courses into:
+
+General Education (GEC)
+
+Common IT Courses (shared with other computing programs)
+
+Professional IT Courses (core BSIT subjects)
+
+Professional Electives / Tracks (depending on campus implementation)
+
+Practicum / OJT and Capstone / Software Project
+
+Key technical focus areas typically include:
+
+Programming & Software Development
+
+Intro to computing, programming 1 & 2, data structures, OOP, application development
+
+Information Management & Databases
+
+Database design, SQL, information management courses
+
+Networking & Infrastructure
+
+Networking fundamentals, IT infrastructure, systems administration & maintenance
+
+Web & Mobile Technologies
+
+Web systems, integrative programming, possibly mobile tech electives
+
+Human–Computer Interaction & UX
+
+Intro to HCI, possibly advanced HCI as elective
+
+Security & Assurance
+
+Platform security, information assurance and security
+
+Systems Integration & Project Work
+
+Integrative programming, capstone/software project, research project
+
+Professional Practice
+
+Ethics, legal & social issues, communication, teamwork, project management
+
+Practicum / OJT
+
+Industry immersion (often ~486 hours in many BSIT programs)
+
+You can represent these as focus_areas or competency_domains in your AI.
+
+Campus & Program Context
+Main Campus: Kabankalan City, Negros Occidental – hosts the College of Computer Studies offering BSIT.
+
+Other Campuses: CPSU has multiple satellite campuses (e.g., San Carlos, Moises Padilla, etc.). Some also offer BSIT, but your AI is specifically about the Main Campus program.
+
+College: College of Computer Studies (CCS) – also offers other computing programs (e.g., Computer Science, Information Systems in many setups).
+
+`
+;
 
 module.exports = { DEPARTMENT_INFO };

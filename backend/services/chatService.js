@@ -1,5 +1,8 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const { DEPARTMENT_INFO } = require('../data/departmentInfo');
+const { DEVELOPER_INFO } = require('../data/developerInfo');
+
+const SYSTEM_INSTRUCTION = `${DEPARTMENT_INFO}\n\n${DEVELOPER_INFO}`;
 
 const generateResponse = async (userMessage) => {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -12,7 +15,7 @@ const generateResponse = async (userMessage) => {
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
       model: 'gemini-3.5-flash-lite',
-      systemInstruction: DEPARTMENT_INFO,
+      systemInstruction: SYSTEM_INSTRUCTION,
     });
 
     const result = await model.generateContent(userMessage);
@@ -24,7 +27,7 @@ const generateResponse = async (userMessage) => {
       const genAI = new GoogleGenerativeAI(apiKey);
       const fallbackModel = genAI.getGenerativeModel({
         model: 'gemini-3.6-flash',
-        systemInstruction: DEPARTMENT_INFO,
+        systemInstruction: SYSTEM_INSTRUCTION,
       });
       const result = await fallbackModel.generateContent(userMessage);
       const response = await result.response;

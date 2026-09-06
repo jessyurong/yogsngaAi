@@ -1,8 +1,290 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+// react-markdown is ESM-only; CRA's Jest cannot parse it, so render children directly.
+jest.mock('react-markdown', () => {
+  return function MockReactMarkdown({ children }) {
+    return <div>{children}</div>;
+  };
+});
+
+const DEFAULT_REPLY = 'Mocked AI reply';
+
+function defaultFetchMock() {
+  return jest.fn(() =>
+    Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: DEFAULT_REPLY }) })
+  );
+}
+
+beforeEach(() => {
+  global.fetch = defaultFetchMock();
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+});
+
+describe('Yogsnga AI landing page', () => {
+  test('renders the landing page on first load', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Yogsnga AI/);
+    expect(screen.getByText('Your Campus AI Companion')).toBeInTheDocument();
+
+    // Primary CTA
+    expect(screen.getByRole('button', { name: /start chat/i })).toBeInTheDocument();
+
+    // Feature section
+    expect(
+      screen.getByRole('heading', { name: /What can Yogsnga help you with?/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('BSIT Information')).toBeInTheDocument();
+    expect(screen.getByText('Enrollment Assistance')).toBeInTheDocument();
+    expect(screen.getByText('Campus Information')).toBeInTheDocument();
+    expect(screen.getByText('Faculty & Staff')).toBeInTheDocument();
+    expect(screen.getByText('Programming Help')).toBeInTheDocument();
+
+    // Rotating showcase is present
+    expect(screen.getByText('What can I help you with?')).toBeInTheDocument();
+
+    // No chat chrome on the landing page
+    expect(
+      screen.queryByRole('textbox', { name: /message yogsnga ai/i })
+    ).not.toBeInTheDocument();
+  });
+
+  test('Start Chat transitions into the chat view with composer and quick actions', () => {
+    render(<App />);
+
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    // Chat welcome state heading + quick-action cards
+    expect(
+      screen.getByRole('heading', { level: 1 })
+    ).toHaveTextContent(/Yogsnga AI/);
+    expect(screen.getByRole('button', { name: /BSIT Courses/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Enrollment Guide/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Faculty & Staff/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Campus Info/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Programming Help/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ask about Jessie/i })).toBeInTheDocument();
+
+    // Composer is present and ready
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    expect(input).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /send message/i })).toBeDisabled();
+  });
+
+  test('Home returns to the landing page from the chat view', () => {
+    render(<App />);
+
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    expect(
+      screen.getByRole('textbox', { name: /message yogsnga ai/i })
+    ).toBeInTheDocument();
+
+    userEvent.click(screen.getByRole('button', { name: /back to home/i }));
+
+    expect(screen.getByRole('button', { name: /start chat/i })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('textbox', { name: /message yogsnga ai/i })
+    ).not.toBeInTheDocument();
+  });
+});
+
+describe('chat flow', () => {
+  test('quick topic sends its prompt and renders the bot reply', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    userEvent.click(screen.getByRole('button', { name: /BSIT Courses/i }));
+
+    expect(await screen.findByText(DEFAULT_REPLY)).toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(global.fetch).toHaveBeenCalledWith(
+      '/api/chat',
+      expect.objectContaining({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'What courses are offered in the BSIT program?',
+        }),
+      })
+    );
+
+    // Welcome state is replaced by the conversation
+    expect(
+      screen.queryByText(/Your campus AI companion/)
+    ).not.toBeInTheDocument();
+  });
+
+  test('rotating showcase prompt on the landing starts the chat with that exact text', async () => {
+    render(<App />);
+
+    userEvent.click(
+      screen.getByRole('button', { name: /What are the enrollment requirements/i })
+    );
+
+    expect(await screen.findByText(DEFAULT_REPLY)).toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(global.fetch).toHaveBeenCalledWith(
+      '/api/chat',
+      expect.objectContaining({
+        body: JSON.stringify({ message: 'What are the enrollment requirements?' }),
+      })
+    );
+  });
+
+  test('composer sends on Enter and clears the input', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Tell me about enrollment');
+    userEvent.keyboard('{Enter}');
+
+    expect(await screen.findByText(DEFAULT_REPLY)).toBeInTheDocument();
+    expect(input).toHaveValue('');
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    expect(global.fetch).toHaveBeenCalledWith(
+      '/api/chat',
+      expect.objectContaining({
+        body: JSON.stringify({ message: 'Tell me about enrollment' }),
+      })
+    );
+  });
+
+  test('failed request shows an intentional error state and retry recovers', async () => {
+    const replyOk = { ok: true, json: () => Promise.resolve({ reply: 'Recovered reply' }) };
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new Error('network'))
+      .mockResolvedValueOnce(replyOk);
+
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Will this fail?');
+    userEvent.keyboard('{Enter}');
+
+    expect(
+      await screen.findByText(/Unable to reach the server/)
+    ).toBeInTheDocument();
+
+    userEvent.click(screen.getByRole('button', { name: /try again/i }));
+
+    expect(await screen.findByText('Recovered reply')).toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  test('copy action is available on AI responses', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    userEvent.click(screen.getByRole('button', { name: /BSIT Courses/i }));
+    await screen.findByText(DEFAULT_REPLY);
+
+    expect(screen.getByRole('button', { name: /copy response/i })).toBeInTheDocument();
+  });
+});
+
+describe('theme', () => {
+  test('switches between coffee, campus, midnight on the landing page and persists the choice', async () => {
+    render(<App />);
+
+    // Default coffee
+    expect(document.documentElement.getAttribute('data-theme')).toBe('coffee');
+
+    // Open the picker and select Campus
+    userEvent.click(screen.getByRole('button', { name: /theme: coffee/i }));
+    userEvent.click(await screen.findByRole('menuitemradio', { name: /campus/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('campus');
+    expect(localStorage.getItem('yogsnga-appearance')).toBe('campus');
+
+    // Switch to Midnight
+    userEvent.click(screen.getByRole('button', { name: /theme: campus/i }));
+    userEvent.click(await screen.findByRole('menuitemradio', { name: /midnight/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('midnight');
+    expect(localStorage.getItem('yogsnga-appearance')).toBe('midnight');
+
+    // Switch back to Coffee
+    userEvent.click(screen.getByRole('button', { name: /theme: midnight/i }));
+    userEvent.click(await screen.findByRole('menuitemradio', { name: /coffee/i }));
+    expect(document.documentElement.getAttribute('data-theme')).toBe('coffee');
+    expect(localStorage.getItem('yogsnga-appearance')).toBe('coffee');
+  });
+});
+
+describe('conversation history', () => {
+  test('stores a conversation in localStorage after sending a message', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Hello there!');
+    userEvent.keyboard('{Enter}');
+
+    await screen.findByText(DEFAULT_REPLY);
+
+    const raw = localStorage.getItem('yogsnga-history:v1');
+    expect(raw).toBeTruthy();
+    const history = JSON.parse(raw);
+    expect(history).toHaveLength(1);
+    expect(history[0].title).toBe('Hello there!');
+  });
+
+  test('opens the history drawer and lists the saved conversation', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'History check');
+    userEvent.keyboard('{Enter}');
+    await screen.findByText(DEFAULT_REPLY);
+
+    userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
+
+    const drawer = await screen.findByRole('dialog', { name: /conversation history/i });
+    expect(within(drawer).getByText('History check')).toBeInTheDocument();
+  });
+
+  test('New Chat resets to the chat welcome state but keeps history', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Keep me');
+    userEvent.keyboard('{Enter}');
+    await screen.findByText(DEFAULT_REPLY);
+
+    userEvent.click(screen.getByRole('button', { name: /start a new chat/i }));
+
+    expect(
+      await screen.findByRole('heading', { level: 1 })
+    ).toHaveTextContent(/Yogsnga AI/);
+
+    const history = JSON.parse(localStorage.getItem('yogsnga-history:v1'));
+    expect(history).toHaveLength(1);
+  });
+});
+
+describe('support modal', () => {
+  test('opens with accessible dialog semantics and closes', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+
+    // "Support the developer" lives in the sidebar/drawer — open it first.
+    userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
+    const sidebar = await screen.findByRole('dialog', { name: /conversation history/i });
+
+    userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
+
+    const dialog = await screen.findByRole('dialog', { name: /support the developer/i });
+    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+
+    userEvent.click(within(dialog).getByRole('button', { name: /close support dialog/i }));
+    expect(
+      screen.queryByRole('dialog', { name: /support the developer/i })
+    ).not.toBeInTheDocument();
+  });
 });

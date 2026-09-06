@@ -1,0 +1,195 @@
+/* ============================================================
+   YOGSNGA AI — Design tokens
+   Three theme-aware appearances, all via CSS custom properties.
+   Default (:root) = COFFEE; overridden per [data-theme].
+
+   Themes: coffee | campus | midnight
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   COFFEE (default) — warm, cozy, premium, academic.
+   ------------------------------------------------------------ */
+:root,
+[data-theme='coffee'] {
+  color-scheme: light;
+
+  /* Surfaces — warm ivory / cream foundation */
+  --bg: #faf8f4;
+  --surface: #fffcf8;
+  --surface-subtle: #f4f0e9;
+  --surface-elevated: #fdf7ed;
+  --surface-hover: #ece6dc;
+
+  /* Text — deep warm charcoal + muted warm grays */
+  --text: #292622;
+  --text-secondary: #756f68;
+  --text-tertiary: #9a9187;
+
+  /* Borders — extremely subtle warm gray */
+  --border: #e8e1d8;
+  --border-strong: #d6cdc1;
+
+  /* Accent — warm amber / muted caramel */
+  --accent: #c58a3a;
+  --accent-hover: #b57a2c;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(197, 138, 58, 0.12);
+  --accent-soft-2: rgba(197, 138, 58, 0.06);
+
+  /* User message bubble — deep warm neutral */
+  --user-bubble: #3a332c;
+  --user-bubble-hover: #2f2923;
+  --user-bubble-text: #fdfaf5;
+
+  /* Status & messaging colors */
+  --success: #5f8a58;
+  --success-soft: rgba(95, 138, 88, 0.14);
+  --error: #b34a3a;
+  --error-soft: rgba(179, 74, 58, 0.1);
+  --error-text: #a3402f;
+  --focus: #c58a3a;
+  --link: #9a6a28;
+  --link-hover: #815619;
+
+  /* Code */
+  --code-bg: #f4efe7;
+  --code-text: #4a403a;
+  --code-border: #e7dfd3;
+
+  /* Shadows — soft, warm, restrained */
+  --shadow-sm: 0 1px 2px rgba(41, 38, 34, 0.04), 0 1px 3px rgba(41, 38, 34, 0.05);
+  --shadow-md: 0 2px 6px rgba(41, 38, 34, 0.06), 0 12px 28px rgba(41, 38, 34, 0.08);
+
+  /* Radii — restrained, not everything is a pill */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Typography */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.05rem;
+  --text-xl: 1.35rem;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Layout */
+  --topbar-h: 60px;
+  --content-max: 720px;
+  --sidebar-w: 268px;
+  --gutter: clamp(18px, 4.5vw, 34px);
+}
+
+/* ------------------------------------------------------------
+   CAMPUS — fresh campus greenery + warm morning sunlight.
+   Green is the identity; golden yellow is a restrained accent.
+   ------------------------------------------------------------ */
+[data-theme='campus'] {
+  color-scheme: light;
+
+  /* Surfaces — very light warm green/cream foundation */
+  --bg: #f7f8f2;
+  --surface: #fdfdf9;
+  --surface-subtle: #eef1e9;
+  --surface-elevated: #fafbf3;
+  --surface-hover: #e4e9de;
+
+  /* Text — deep forest-green charcoal */
+  --text: #273532;
+  --text-secondary: #5f6f66;
+  --text-tertiary: #8b968d;
+
+  /* Borders — very subtle sage */
+  --border: #dfe6dc;
+  --border-strong: #c7d2c6;
+
+  /* Accent — muted golden yellow */
+  --accent: #c1922f;
+  --accent-hover: #a87e22;
+  --on-accent: #2a2313;
+  --accent-soft: rgba(193, 146, 47, 0.16);
+  --accent-soft-2: rgba(193, 146, 47, 0.08);
+
+  /* User message bubble — deep forest green */
+  --user-bubble: #2f443c;
+  --user-bubble-hover: #24372f;
+  --user-bubble-text: #f3f7ef;
+
+  /* Status & messaging colors */
+  --success: #4c7c57;
+  --success-soft: rgba(76, 124, 87, 0.14);
+  --error: #a35f52;
+  --error-soft: rgba(163, 95, 82, 0.1);
+  --error-text: #944d42;
+  --focus: #c1922f;
+  --link: #527a4c;
+  --link-hover: #3f6138;
+
+  /* Code — soft green-tinted */
+  --code-bg: #f0f3ea;
+  --code-text: #37443c;
+  --code-border: #dfe5d7;
+
+  /* Shadows — soft, subtle */
+  --shadow-sm: 0 1px 2px rgba(39, 53, 50, 0.05), 0 1px 3px rgba(39, 53, 50, 0.05);
+  --shadow-md: 0 2px 6px rgba(39, 53, 50, 0.06), 0 12px 28px rgba(39, 53, 50, 0.09);
+}
+
+/* ------------------------------------------------------------
+   MIDNIGHT — comfortable nighttime study mode (warm, no pure black).
+   ------------------------------------------------------------ */
+[data-theme='midnight'] {
+  color-scheme: dark;
+
+  --bg: #181715;
+  --surface: #211f1c;
+  --surface-subtle: #272420;
+  --surface-elevated: #2a2621;
+  --surface-hover: #2f2b26;
+
+  --text: #f4efe8;
+  --text-secondary: #aaa198;
+  --text-tertiary: #857d74;
+
+  --border: #38332d;
+  --border-strong: #4a433b;
+
+  --accent: #d29a4d;
+  --accent-hover: #dcaa60;
+  --on-accent: #1d1610;
+  --accent-soft: rgba(210, 154, 77, 0.16);
+  --accent-soft-2: rgba(210, 154, 77, 0.08);
+
+  --user-bubble: #3f3830;
+  --user-bubble-hover: #494138;
+  --user-bubble-text: #f6f1ea;
+
+  --success: #9cb98a;
+  --success-soft: rgba(156, 185, 138, 0.16);
+  --error: #d98a72;
+  --error-soft: rgba(217, 138, 114, 0.14);
+  --error-text: #e09a82;
+  --focus: #d29a4d;
+  --link: #d9a95e;
+  --link-hover: #e6bb76;
+
+  --code-bg: #262320;
+  --code-text: #e2d9cf;
+  --code-border: #3a342e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.42);
+}
