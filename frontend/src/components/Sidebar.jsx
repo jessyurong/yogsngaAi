@@ -23,6 +23,7 @@ export default function Sidebar({
         role="dialog"
         aria-label="Conversation history"
         aria-hidden={!open}
+        inert={!open}
       >
         <div className="sidebar-head">
           <span className="sidebar-title">
@@ -35,18 +36,18 @@ export default function Sidebar({
             onClick={onClose}
             aria-label="Close history"
           >
-            <X size={18} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
         <button type="button" className="sidebar-new" onClick={onNew}>
           <Plus size={16} aria-hidden="true" />
-          New Chat
+          New chat
         </button>
 
         <nav className="sidebar-list" aria-label="Saved conversations">
           {history.length === 0 ? (
-            <p className="sidebar-empty">No conversations yet.</p>
+            <p className="sidebar-empty">No conversations yet</p>
           ) : (
             history.map((chat) => (
               <div
@@ -66,7 +67,7 @@ export default function Sidebar({
                   onClick={() => onDelete(chat.id)}
                   aria-label={`Delete conversation: ${chat.title}`}
                 >
-                  <Trash2 size={14} aria-hidden="true" />
+                  <Trash2 size={16} aria-hidden="true" />
                 </button>
               </div>
             ))
@@ -76,8 +77,8 @@ export default function Sidebar({
         <div className="sidebar-footer">
           {history.length > 0 && (
             <button type="button" className="sidebar-clear" onClick={onClear}>
-              <Trash2 size={14} aria-hidden="true" />
-              Clear all conversations
+              <Trash2 size={16} aria-hidden="true" />
+              Clear all
             </button>
           )}
           <div className="sidebar-footer-sep" aria-hidden="true" />

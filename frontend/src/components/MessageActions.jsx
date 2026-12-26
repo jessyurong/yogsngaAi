@@ -27,24 +27,24 @@ export default function MessageActions({ text, onRegenerate, regenerateLoading }
         type="button"
         className="msg-action"
         onClick={handleCopy}
-        aria-label={copied ? 'Copied' : 'Copy response'}
+        aria-label={copied ? 'Answer copied' : 'Copy answer'}
         title={copied ? 'Copied' : 'Copy'}
       >
-        {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+        {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
       </button>
       {onRegenerate && (
         <button
           type="button"
           className="msg-action"
           onClick={onRegenerate}
-          aria-label="Regenerate response"
+          aria-label="Regenerate answer"
           title="Regenerate"
           disabled={regenerateLoading}
         >
           {regenerateLoading ? (
-            <Loader2 size={14} aria-hidden="true" className="spin" />
+            <Loader2 size={16} aria-hidden="true" className="spin" />
           ) : (
-            <RotateCcw size={14} aria-hidden="true" />
+            <RotateCcw size={16} aria-hidden="true" />
           )}
         </button>
       )}

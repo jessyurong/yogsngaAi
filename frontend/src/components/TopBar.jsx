@@ -19,17 +19,17 @@ export default function TopBar({
             type="button"
             className={`topbar-icon-btn topbar-sidebar-btn ${sidebarExpanded ? 'active' : ''}`}
             onClick={onToggleSidebar}
-            aria-label="Open conversation history"
+            aria-label={sidebarExpanded ? 'Close conversation history' : 'Open conversation history'}
             aria-haspopup="dialog"
             aria-expanded={sidebarExpanded}
           >
-            <History size={18} aria-hidden="true" />
+            <History size={16} aria-hidden="true" />
           </button>
         )}
 
         <div className="brand-block">
           <span className="brand-mark" aria-hidden="true">
-            <Coffee size={15} />
+            <Coffee size={16} />
           </span>
           <div className="brand-texts">
             <span className="brand-app">{APP_NAME}</span>
@@ -57,21 +57,21 @@ export default function TopBar({
             className="topbar-icon-btn"
             onClick={onNewChat}
             aria-label="Start a new chat"
-            title="New Chat"
+            title="New chat"
           >
-            <Plus size={18} aria-hidden="true" />
+            <Plus size={16} aria-hidden="true" />
           </button>
         )}
 
         {!compact && (
           <button
             type="button"
-            className="topbar-icon-btn"
+            className="topbar-icon-btn topbar-home-btn"
             onClick={onGoHome}
             aria-label="Back to home"
             title="Home"
           >
-            <Home size={18} aria-hidden="true" />
+            <Home size={16} aria-hidden="true" />
           </button>
         )}
 

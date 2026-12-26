@@ -43,24 +43,28 @@ describe('Yogsnga AI landing page', () => {
   test('renders the landing page on first load', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Yogsnga AI/);
-    expect(screen.getByText('Your Campus AI Companion')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/BSIT at CPSU/);
+    expect(
+      screen.getByText(/Courses, enrollment, faculty, campus locations/)
+    ).toBeInTheDocument();
 
     // Primary CTA
-    expect(screen.getByRole('button', { name: /start chat/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start a chat/i })).toBeInTheDocument();
 
     // Feature section
     expect(
-      screen.getByRole('heading', { name: /What can Yogsnga help you with?/i })
+      screen.getByRole('heading', { name: /What it covers/i })
     ).toBeInTheDocument();
-    expect(screen.getByText('BSIT Information')).toBeInTheDocument();
-    expect(screen.getByText('Enrollment Assistance')).toBeInTheDocument();
-    expect(screen.getByText('Campus Information')).toBeInTheDocument();
-    expect(screen.getByText('Faculty & Staff')).toBeInTheDocument();
-    expect(screen.getByText('Programming Help')).toBeInTheDocument();
+    expect(screen.getByText('BSIT courses')).toBeInTheDocument();
+    expect(screen.getByText('Enrollment')).toBeInTheDocument();
+    expect(screen.getByText('Faculty and staff')).toBeInTheDocument();
+    expect(screen.getByText('Campus and labs')).toBeInTheDocument();
+    expect(screen.getByText('Programming help')).toBeInTheDocument();
 
     // Rotating showcase is present
-    expect(screen.getByText('What can I help you with?')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Common questions/i })
+    ).toBeInTheDocument();
 
     // No chat chrome on the landing page
     expect(
@@ -71,18 +75,18 @@ describe('Yogsnga AI landing page', () => {
   test('Start Chat transitions into the chat view with composer and quick actions', () => {
     render(<App />);
 
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     // Chat welcome state heading + quick-action cards
     expect(
       screen.getByRole('heading', { level: 1 })
     ).toHaveTextContent(/Yogsnga AI/);
-    expect(screen.getByRole('button', { name: /BSIT Courses/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Enrollment Guide/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Faculty & Staff/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Campus Info/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Programming Help/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Ask about Jessie/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /BSIT courses/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Enrollment steps/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Faculty and staff/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Campus and labs/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Programming help/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /About Jessie/i })).toBeInTheDocument();
 
     // Composer is present and ready
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
@@ -93,14 +97,14 @@ describe('Yogsnga AI landing page', () => {
   test('Home returns to the landing page from the chat view', () => {
     render(<App />);
 
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
     expect(
       screen.getByRole('textbox', { name: /message yogsnga ai/i })
     ).toBeInTheDocument();
 
     userEvent.click(screen.getByRole('button', { name: /back to home/i }));
 
-    expect(screen.getByRole('button', { name: /start chat/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start a chat/i })).toBeInTheDocument();
     expect(
       screen.queryByRole('textbox', { name: /message yogsnga ai/i })
     ).not.toBeInTheDocument();
@@ -110,9 +114,9 @@ describe('Yogsnga AI landing page', () => {
 describe('chat flow', () => {
   test('quick topic sends its prompt and renders the bot reply', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
-    userEvent.click(screen.getByRole('button', { name: /BSIT Courses/i }));
+    userEvent.click(screen.getByRole('button', { name: /BSIT courses/i }));
 
     expect(await screen.findByText(DEFAULT_REPLY)).toBeInTheDocument();
     expect(global.fetch).toHaveBeenCalledTimes(1);
@@ -129,7 +133,7 @@ describe('chat flow', () => {
 
     // Welcome state is replaced by the conversation
     expect(
-      screen.queryByText(/Your campus AI companion/)
+      screen.queryByText(/BSIT campus assistant/)
     ).not.toBeInTheDocument();
   });
 
@@ -152,7 +156,7 @@ describe('chat flow', () => {
 
   test('composer sends on Enter and clears the input', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'Tell me about enrollment');
@@ -177,14 +181,14 @@ describe('chat flow', () => {
       .mockResolvedValueOnce(replyOk);
 
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'Will this fail?');
     userEvent.keyboard('{Enter}');
 
     expect(
-      await screen.findByText(/Unable to reach the server/)
+      await screen.findByText(/Cannot reach the server/)
     ).toBeInTheDocument();
 
     userEvent.click(screen.getByRole('button', { name: /try again/i }));
@@ -195,12 +199,12 @@ describe('chat flow', () => {
 
   test('copy action is available on AI responses', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
-    userEvent.click(screen.getByRole('button', { name: /BSIT Courses/i }));
+    userEvent.click(screen.getByRole('button', { name: /BSIT courses/i }));
     await screen.findByText(DEFAULT_REPLY);
 
-    expect(screen.getByRole('button', { name: /copy response/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /copy answer/i })).toBeInTheDocument();
   });
 });
 
@@ -212,19 +216,19 @@ describe('theme', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('coffee');
 
     // Open the picker and select Campus
-    userEvent.click(screen.getByRole('button', { name: /theme: coffee/i }));
+    userEvent.click(screen.getByRole('button', { name: /appearance: coffee/i }));
     userEvent.click(await screen.findByRole('menuitemradio', { name: /campus/i }));
     expect(document.documentElement.getAttribute('data-theme')).toBe('campus');
     expect(localStorage.getItem('yogsnga-appearance')).toBe('campus');
 
     // Switch to Midnight
-    userEvent.click(screen.getByRole('button', { name: /theme: campus/i }));
+    userEvent.click(screen.getByRole('button', { name: /appearance: campus/i }));
     userEvent.click(await screen.findByRole('menuitemradio', { name: /midnight/i }));
     expect(document.documentElement.getAttribute('data-theme')).toBe('midnight');
     expect(localStorage.getItem('yogsnga-appearance')).toBe('midnight');
 
     // Switch back to Coffee
-    userEvent.click(screen.getByRole('button', { name: /theme: midnight/i }));
+    userEvent.click(screen.getByRole('button', { name: /appearance: midnight/i }));
     userEvent.click(await screen.findByRole('menuitemradio', { name: /coffee/i }));
     expect(document.documentElement.getAttribute('data-theme')).toBe('coffee');
     expect(localStorage.getItem('yogsnga-appearance')).toBe('coffee');
@@ -234,7 +238,7 @@ describe('theme', () => {
 describe('conversation history', () => {
   test('stores a conversation in localStorage after sending a message', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'Hello there!');
@@ -251,7 +255,7 @@ describe('conversation history', () => {
 
   test('opens the history drawer and lists the saved conversation', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'History check');
@@ -266,7 +270,7 @@ describe('conversation history', () => {
 
   test('New Chat resets to the chat welcome state but keeps history', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'Keep me');
@@ -282,12 +286,38 @@ describe('conversation history', () => {
     const history = JSON.parse(localStorage.getItem('yogsnga-history:v1'));
     expect(history).toHaveLength(1);
   });
+
+  test('deleting a conversation asks for confirmation first', async () => {
+    render(<App />);
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
+
+    const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
+    userEvent.type(input, 'Delete me');
+    userEvent.keyboard('{Enter}');
+    await screen.findByText(DEFAULT_REPLY);
+
+    userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
+    const drawer = await screen.findByRole('dialog', { name: /conversation history/i });
+    userEvent.click(
+      within(drawer).getByRole('button', { name: /delete conversation: delete me/i })
+    );
+
+    const confirm = await screen.findByRole('dialog', { name: /delete conversation/i });
+    userEvent.click(within(confirm).getByRole('button', { name: /delete conversation/i }));
+
+    expect(
+      screen.queryByRole('dialog', { name: /delete conversation/i })
+    ).not.toBeInTheDocument();
+    const raw = localStorage.getItem('yogsnga-history:v1');
+    const history = raw ? JSON.parse(raw) : [];
+    expect(history).toHaveLength(0);
+  });
 });
 
 describe('clear all conversations', () => {
   async function openClearConfirmation() {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     const input = screen.getByRole('textbox', { name: /message yogsnga ai/i });
     userEvent.type(input, 'Keep me');
@@ -297,7 +327,7 @@ describe('clear all conversations', () => {
     userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
     const drawer = await screen.findByRole('dialog', { name: /conversation history/i });
     userEvent.click(
-      within(drawer).getByRole('button', { name: /clear all conversations/i })
+      within(drawer).getByRole('button', { name: /clear all/i })
     );
 
     const confirm = await screen.findByRole('dialog', { name: /clear all conversations/i });
@@ -308,7 +338,7 @@ describe('clear all conversations', () => {
     const confirm = await openClearConfirmation();
 
     expect(
-      within(confirm).getByText(/permanently remove all saved conversations/i)
+      within(confirm).getByText(/removes every saved conversation on this device/i)
     ).toBeInTheDocument();
     // Focus is on the safe Cancel action by default
     expect(within(confirm).getByRole('button', { name: 'Cancel' })).toHaveFocus();
@@ -361,7 +391,7 @@ describe('clear all conversations', () => {
 describe('support modal', () => {
   test('opens with accessible dialog semantics and closes', async () => {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
 
     // "Support the developer" lives in the sidebar/drawer — open it first.
     userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
@@ -370,7 +400,7 @@ describe('support modal', () => {
     userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
 
     const dialog = await screen.findByRole('dialog', { name: /support the developer/i });
-    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/built and maintained by Jessie/i)).toBeInTheDocument();
 
     userEvent.click(within(dialog).getByRole('button', { name: /close support dialog/i }));
     expect(
@@ -419,7 +449,7 @@ describe('support modal sound', () => {
 
   async function openSupportDialog() {
     render(<App />);
-    userEvent.click(screen.getByRole('button', { name: /start chat/i }));
+    userEvent.click(screen.getByRole('button', { name: /start a chat/i }));
     userEvent.click(screen.getByRole('button', { name: /open conversation history/i }));
     const sidebar = await screen.findByRole('dialog', { name: /conversation history/i });
     userEvent.click(within(sidebar).getByRole('button', { name: /support the developer/i }));
@@ -430,7 +460,7 @@ describe('support modal sound', () => {
     const { plays, pauses, currentTimeSets, instanceCount } = installCountingAudioMock();
 
     const dialog = await openSupportDialog();
-    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/built and maintained by Jessie/i)).toBeInTheDocument();
     expect(plays).toHaveLength(1);
     expect(plays[0].src).toMatch(/sound%20to%20use\.mp3$/);
     // Starts from the beginning on open
@@ -471,7 +501,7 @@ describe('support modal sound', () => {
     window.Audio = undefined;
 
     const dialog = await openSupportDialog();
-    expect(within(dialog).getByText(/enjoying yogsnga ai/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/built and maintained by Jessie/i)).toBeInTheDocument();
 
     userEvent.click(within(dialog).getByRole('button', { name: /close support dialog/i }));
     expect(

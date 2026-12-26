@@ -1,27 +1,24 @@
-import { BookOpen, ClipboardList, Users, MapPin, Code2, Coffee, Sparkles } from 'lucide-react';
-import { APP_NAME, DESCRIPTION, QUICK_TOPICS, DEPARTMENT_NAME, SCHOOL_NAME, TAGLINE } from '../config';
+import { BookOpen, ClipboardList, Users, MapPin, Code2, Coffee } from 'lucide-react';
+import { APP_NAME, DESCRIPTION, QUICK_TOPICS, DEPARTMENT_NAME, SCHOOL_NAME } from '../config';
 import PromptShowcase from './PromptShowcase';
 
 const ICONS = { BookOpen, ClipboardList, Users, MapPin, Code2, Coffee };
 
 export default function WelcomeState({ onAsk }) {
   return (
-    <div className="welcome" aria-label="Welcome to Yogsnga AI">
+    <div className="welcome" aria-label={`Welcome to ${APP_NAME}`}>
       <div className="welcome-inner">
-        <div className="welcome-badge" aria-hidden="true">
-          <Sparkles size={18} />
+        <div className="welcome-head">
+          <h1 className="welcome-title">{APP_NAME}</h1>
+          <p className="welcome-sub">BSIT campus assistant · CPSU Main Campus</p>
+          <p className="welcome-desc">{DESCRIPTION}</p>
         </div>
-        <h1 className="welcome-title">
-          Hey, I&apos;m <span className="welcome-name">{APP_NAME}</span> 👋
-        </h1>
-        <p className="welcome-sub">{TAGLINE}</p>
-        <p className="welcome-desc">{DESCRIPTION}</p>
 
         <PromptShowcase onAsk={onAsk} />
 
         <div className="quick-grid">
           {QUICK_TOPICS.map((topic) => {
-            const Icon = ICONS[topic.icon] || Sparkles;
+            const Icon = ICONS[topic.icon] || BookOpen;
             return (
               <button
                 key={topic.label}
@@ -30,7 +27,7 @@ export default function WelcomeState({ onAsk }) {
                 onClick={() => onAsk(topic.prompt)}
               >
                 <span className="quick-card-icon" aria-hidden="true">
-                  <Icon size={18} />
+                  <Icon size={16} />
                 </span>
                 <span className="quick-card-text">
                   <span className="quick-card-label">{topic.label}</span>
@@ -42,7 +39,7 @@ export default function WelcomeState({ onAsk }) {
         </div>
 
         <p className="welcome-context">
-          Gathered for {SCHOOL_NAME} · {DEPARTMENT_NAME}
+          {SCHOOL_NAME} · {DEPARTMENT_NAME}
         </p>
       </div>
     </div>

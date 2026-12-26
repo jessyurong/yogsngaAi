@@ -9,17 +9,17 @@ import reportWebVitals from './reportWebVitals';
 (function () {
   try {
     if (!document.documentElement.hasAttribute('data-theme')) {
-      const stored = localStorage.getItem('yogsnga-theme');
-      const theme =
-        stored === 'dark' || stored === 'light'
-          ? stored
-          : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+      const stored = localStorage.getItem('yogsnga-appearance');
+      const known = ['coffee', 'campus', 'midnight'];
+      const theme = known.includes(stored)
+        ? stored
+        : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'midnight'
+        : 'coffee';
       document.documentElement.setAttribute('data-theme', theme);
     }
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme', 'coffee');
   }
 })();
 

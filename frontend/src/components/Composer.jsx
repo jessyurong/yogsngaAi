@@ -15,7 +15,11 @@ export default function Composer({ onSend, disabled, innerRef }) {
 
   // Return focus to the composer once a request finishes.
   useEffect(() => {
-    if (!disabled) {
+    if (
+      !disabled &&
+      window.matchMedia?.('(pointer: fine)').matches &&
+      window.matchMedia?.('(min-width: 768px)').matches
+    ) {
       localRef.current?.focus?.();
     }
   }, [disabled]);
@@ -49,7 +53,7 @@ export default function Composer({ onSend, disabled, innerRef }) {
           id="chat-input"
           className="composer-input"
           rows={1}
-          placeholder="Ask about courses, enrollment, faculty…"
+          placeholder="Ask about BSIT…"
           value={value}
           onChange={(e) => {
             setValue(e.target.value);
@@ -66,9 +70,9 @@ export default function Composer({ onSend, disabled, innerRef }) {
           aria-label="Send message"
         >
           {disabled ? (
-            <Loader2 size={18} aria-hidden="true" className="spin" />
+            <Loader2 size={16} aria-hidden="true" className="spin" />
           ) : (
-            <Send size={18} aria-hidden="true" />
+            <Send size={16} aria-hidden="true" />
           )}
         </button>
       </form>

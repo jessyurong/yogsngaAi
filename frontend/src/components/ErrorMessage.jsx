@@ -9,11 +9,11 @@ export default function ErrorMessage({ message, onRetry }) {
         </span>
         <div>
           <p className="error-text">
-            {message || 'Something went wrong. Please try again.'}
+            {message || 'The answer did not come through. Try again in a moment.'}
           </p>
           {onRetry && (
             <button type="button" className="error-retry" onClick={onRetry}>
-              <RefreshCw size={14} aria-hidden="true" />
+              <RefreshCw size={16} aria-hidden="true" />
               Try again
             </button>
           )}

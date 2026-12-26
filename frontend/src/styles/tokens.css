@@ -23,7 +23,7 @@
   /* Text — deep warm charcoal + muted warm grays */
   --text: #292622;
   --text-secondary: #756f68;
-  --text-tertiary: #9a9187;
+  --text-tertiary: #786f65;
 
   /* Borders — extremely subtle warm gray */
   --border: #e8e1d8;
@@ -32,9 +32,10 @@
   /* Accent — warm amber / muted caramel */
   --accent: #c58a3a;
   --accent-hover: #b57a2c;
-  --on-accent: #ffffff;
+  --accent-ink: #8a5514;
+  --on-accent: #241a0f;
   --accent-soft: rgba(197, 138, 58, 0.12);
-  --accent-soft-2: rgba(197, 138, 58, 0.06);
+  --accent-soft-2: rgba(197, 138, 58, 0.2);
 
   /* User message bubble — deep warm neutral */
   --user-bubble: #3a332c;
@@ -47,9 +48,9 @@
   --error: #b34a3a;
   --error-soft: rgba(179, 74, 58, 0.1);
   --error-text: #a3402f;
-  --focus: #c58a3a;
-  --link: #9a6a28;
-  --link-hover: #815619;
+  --focus: #8a5514;
+  --link: #8c5a18;
+  --link-hover: #734810;
 
   /* Code */
   --code-bg: #f4efe7;
@@ -61,20 +62,20 @@
   --shadow-md: 0 2px 6px rgba(41, 38, 34, 0.06), 0 12px 28px rgba(41, 38, 34, 0.08);
 
   /* Radii — restrained, not everything is a pill */
-  --radius-sm: 6px;
+  --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-full: 999px;
 
   /* Typography */
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 
   --text-xs: 0.75rem;
-  --text-sm: 0.85rem;
-  --text-base: 0.95rem;
-  --text-lg: 1.05rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
   --text-xl: 1.35rem;
 
   /* Spacing scale */
@@ -85,6 +86,11 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
 
   /* Layout */
   --topbar-h: 60px;
@@ -110,7 +116,7 @@
   /* Text — deep forest-green charcoal */
   --text: #273532;
   --text-secondary: #5f6f66;
-  --text-tertiary: #8b968d;
+  --text-tertiary: #647066;
 
   /* Borders — very subtle sage */
   --border: #dfe6dc;
@@ -119,9 +125,10 @@
   /* Accent — muted golden yellow */
   --accent: #c1922f;
   --accent-hover: #a87e22;
+  --accent-ink: #7d5a12;
   --on-accent: #2a2313;
   --accent-soft: rgba(193, 146, 47, 0.16);
-  --accent-soft-2: rgba(193, 146, 47, 0.08);
+  --accent-soft-2: rgba(193, 146, 47, 0.24);
 
   /* User message bubble — deep forest green */
   --user-bubble: #2f443c;
@@ -134,7 +141,7 @@
   --error: #a35f52;
   --error-soft: rgba(163, 95, 82, 0.1);
   --error-text: #944d42;
-  --focus: #c1922f;
+  --focus: #7d5a12;
   --link: #527a4c;
   --link-hover: #3f6138;
 
@@ -162,16 +169,17 @@
 
   --text: #f4efe8;
   --text-secondary: #aaa198;
-  --text-tertiary: #857d74;
+  --text-tertiary: #948b82;
 
   --border: #38332d;
   --border-strong: #4a433b;
 
   --accent: #d29a4d;
   --accent-hover: #dcaa60;
+  --accent-ink: #d9a95e;
   --on-accent: #1d1610;
   --accent-soft: rgba(210, 154, 77, 0.16);
-  --accent-soft-2: rgba(210, 154, 77, 0.08);
+  --accent-soft-2: rgba(210, 154, 77, 0.24);
 
   --user-bubble: #3f3830;
   --user-bubble-hover: #494138;
@@ -182,7 +190,7 @@
   --error: #d98a72;
   --error-soft: rgba(217, 138, 114, 0.14);
   --error-text: #e09a82;
-  --focus: #d29a4d;
+  --focus: #d9a95e;
   --link: #d9a95e;
   --link-hover: #e6bb76;
 

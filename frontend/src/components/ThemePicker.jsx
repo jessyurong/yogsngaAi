@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Coffee, GraduationCap, Moon, Palette } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Coffee, GraduationCap, Moon, Palette, Check } from 'lucide-react';
 import { THEMES } from '../hooks/useTheme';
 
 const THEME_META = {
@@ -11,7 +11,14 @@ const THEME_META = {
 export default function ThemePicker({ theme, onSetTheme }) {
   const [open, setOpen] = useState(false);
 
-  const ActiveIcon = (THEME_META[theme] || THEME_META.coffee).icon;
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const select = (name) => {
     onSetTheme(name);
@@ -26,14 +33,10 @@ export default function ThemePicker({ theme, onSetTheme }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Theme: ${(THEME_META[theme] || THEME_META.coffee).label}`}
+        aria-label={`Appearance: ${(THEME_META[theme] || THEME_META.coffee).label}`}
         title="Appearance"
       >
-        {open ? (
-          <Palette size={18} aria-hidden="true" />
-        ) : (
-          <ActiveIcon size={18} aria-hidden="true" />
-        )}
+        <Palette size={16} aria-hidden="true" />
       </button>
 
       {open && (
@@ -54,10 +57,12 @@ export default function ThemePicker({ theme, onSetTheme }) {
                   onClick={() => select(name)}
                 >
                   <span className="theme-option-icon" aria-hidden="true">
-                    <Icon size={15} />
+                    <Icon size={16} />
                   </span>
                   <span className="theme-option-label">{meta.label}</span>
-                  {active && <span className="theme-option-check" aria-hidden="true">✓</span>}
+                  {active && (
+                    <Check size={16} aria-hidden="true" className="theme-option-check" />
+                  )}
                 </button>
               );
             })}

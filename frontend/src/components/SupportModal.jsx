@@ -51,11 +51,7 @@ export default function SupportModal({ open, onClose }) {
   if (!open) return null;
 
   return (
-    <div
-      className="modal-backdrop"
-      onClick={onClose}
-      role="presentation"
-    >
+    <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
         ref={modalRef}
         className="modal"
@@ -70,18 +66,15 @@ export default function SupportModal({ open, onClose }) {
           onClick={onClose}
           aria-label="Close support dialog"
         >
-          <X size={18} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </button>
 
-        <div className="modal-badge" aria-hidden="true">
-          <Coffee size={22} />
-        </div>
         <h2 id="support-modal-title" className="modal-title">
           Support the developer
         </h2>
         <p className="modal-text">
-          Enjoying Yogsnga AI? If you&apos;d like to support its continued
-          development, a small treat is always appreciated. Thank you and Merry Christmas!
+          Yogsnga AI is built and maintained by Jessie, a third-year BSIT student. If
+          it helped you, a small tip through GCash goes a long way.
         </p>
 
         <div className="qr-area">
@@ -95,14 +88,14 @@ export default function SupportModal({ open, onClose }) {
           />
           <div className="qr-placeholder" style={{ display: 'none' }}>
             <span className="qr-placeholder-icon" aria-hidden="true">
-              <Coffee size={24} />
+              <Coffee size={16} />
             </span>
-            <p>QR code coming soon.</p>
+            <p>QR code coming soon</p>
           </div>
         </div>
 
         <button type="button" className="modal-done" onClick={onClose}>
-          Done
+          Close
         </button>
       </div>
     </div>

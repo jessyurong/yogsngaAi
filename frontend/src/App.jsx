@@ -14,8 +14,8 @@ import { useTheme } from './hooks/useTheme';
 import { useConversations } from './hooks/useConversations';
 import './App.css';
 
-const GENERIC_ERROR_TEXT = 'Something went wrong while generating a reply. Please try again.';
-const NETWORK_ERROR_TEXT = 'Unable to reach the server. Please check your connection and try again.';
+const GENERIC_ERROR_TEXT = 'The answer did not come through. Try again in a moment.';
+const NETWORK_ERROR_TEXT = 'Cannot reach the server. Check your connection, then try again.';
 
 function sanitizeError(msg) {
   if (typeof msg !== 'string' || !msg.trim()) return GENERIC_ERROR_TEXT;
@@ -42,7 +42,7 @@ function App() {
   const [regeneratingIndex, setRegeneratingIndex] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
-  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [confirmState, setConfirmState] = useState(null);
   const [view, setView] = useState('landing');
 
   const scrollRef = useRef(null);
@@ -54,7 +54,7 @@ function App() {
   const performRequest = useCallback(
     async (userText, onOk) => {
       if (userText.length > 4000) {
-        setError({ text: `Message must be at most 4000 characters.`, retryText: userText });
+        setError({ text: 'That message is over 4,000 characters. Shorten it and send again.', retryText: userText });
         return;
       }
       setLoading(true);
@@ -94,6 +94,7 @@ function App() {
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+    if (messages.length === 0 && !loading) return;
     try {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     } catch (e) {
@@ -103,7 +104,10 @@ function App() {
 
   // Focus the composer in an empty chat so typing is immediate
   useEffect(() => {
-    if (view === 'chat' && messages.length === 0 && !loading) {
+    const canAutoFocus =
+      window.matchMedia?.('(pointer: fine)').matches &&
+      window.matchMedia?.('(min-width: 768px)').matches;
+    if (view === 'chat' && messages.length === 0 && !loading && canAutoFocus) {
       const t = setTimeout(() => composerRef.current?.focus?.(), 60);
       return () => clearTimeout(t);
     }
@@ -196,6 +200,14 @@ function App() {
     [deleteChat]
   );
 
+  const requestDeleteChat = useCallback(
+    (id) => {
+      const chat = history.find((c) => c.id === id);
+      setConfirmState({ type: 'delete', id, title: chat?.title || 'This conversation' });
+    },
+    [history]
+  );
+
   const handleClear = useCallback(() => {
     clearConversations();
     setSidebarOpen(false);
@@ -244,15 +256,15 @@ function App() {
           activeChatId={activeChatId}
           onSelect={handleSelectChat}
           onNew={handleNewChat}
-          onDelete={handleDeleteChat}
-          onClear={() => setClearConfirmOpen(true)}
+          onDelete={requestDeleteChat}
+          onClear={() => setConfirmState({ type: 'clear' })}
           onOpenSupport={() => {
             playSupportSound();
             setSupportOpen(true);
           }}
         />
 
-        <main className="chat-area">
+        <main className="chat-area" id="main-content" tabIndex={-1}>
           <div className="chat-scroll" ref={scrollRef}>
             <div className={`chat-inner ${showWelcome ? 'welcome-mode' : ''}`}>
               {showWelcome ? (
@@ -286,8 +298,32 @@ function App() {
     </div>
   );
 
+  const confirmCopy =
+    confirmState?.type === 'clear'
+      ? {
+          title: 'Clear all conversations',
+          message: 'This removes every saved conversation on this device. It cannot be undone.',
+          confirmLabel: 'Clear conversations',
+        }
+      : confirmState?.type === 'delete'
+        ? {
+            title: 'Delete conversation',
+            message: `\u201c${confirmState.title}\u201d will be removed from this device. It cannot be undone.`,
+            confirmLabel: 'Delete conversation',
+          }
+        : { title: '', message: '', confirmLabel: '' };
+
+  const handleConfirm = () => {
+    if (confirmState?.type === 'clear') handleClear();
+    if (confirmState?.type === 'delete') handleDeleteChat(confirmState.id);
+    setConfirmState(null);
+  };
+
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       {view === 'landing'
         ? (
             <div className="landing-view" key="landing">
@@ -300,15 +336,12 @@ function App() {
       <SupportModal open={supportOpen} onClose={() => setSupportOpen(false)} />
 
       <ConfirmDialog
-        open={clearConfirmOpen}
-        title="Clear all conversations?"
-        message="This will permanently remove all saved conversations from this device."
-        confirmLabel="Clear conversations"
-        onClose={() => setClearConfirmOpen(false)}
-        onConfirm={() => {
-          setClearConfirmOpen(false);
-          handleClear();
-        }}
+        open={confirmState !== null}
+        title={confirmCopy.title}
+        message={confirmCopy.message}
+        confirmLabel={confirmCopy.confirmLabel}
+        onClose={() => setConfirmState(null)}
+        onConfirm={handleConfirm}
       />
     </div>
   );

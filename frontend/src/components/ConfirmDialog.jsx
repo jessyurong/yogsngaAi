@@ -70,7 +70,7 @@ export default function ConfirmDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="confirm-badge" aria-hidden="true">
-          <AlertTriangle size={20} />
+          <AlertTriangle size={16} />
         </div>
 
         <h2 id="confirm-dialog-title" className="confirm-title">
